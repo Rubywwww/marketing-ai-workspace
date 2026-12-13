@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing AI Workspace</title><style>
+:root{
+  --bg:#fbfaf7;--panel:#fff;--fg:#1d1d1b;--body:#45443f;--quiet:#7a786f;--line:#e6e3da;--soft:#f2efe7;
+  --li:#0a66c2;--li-soft:#e8f1fb;--hs:#ff7a59;--hs-soft:#fff0eb;--ok:#2f7d5b;--ok-soft:#e2f2ea;--warn:#b7791f;--warn-soft:#fbf1dc;--bad:#c23b2e;--bad-soft:#fbe6e3;--vio:#8a5cd1;--vio-soft:#f0e9fb;
+  --r:12px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#151513;--panel:#1e1e1b;--fg:#f2f0ea;--body:#cfccc2;--quiet:#96938a;--line:#33322d;--soft:#262622;
+  --li:#70b5f9;--li-soft:#1c2b3d;--hs:#ff9b7d;--hs-soft:#3a2219;--ok:#6cc59b;--ok-soft:#1b3a2c;--warn:#e3b04f;--warn-soft:#3a2f17;--bad:#f0786b;--bad-soft:#45201c;--vio:#b394ea;--vio-soft:#2e2540;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--li);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}
+h2{margin:0 0 12px;font-size:19px}
+h3{margin:0;font-size:15px}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--warn-soft);border:1px solid var(--line)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav.tabs button{border:0;background:none;padding:10px 14px;color:var(--body);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs button[aria-current="page"]{color:var(--fg);font-weight:600;border-bottom-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:1/-1}
+@media(max-width:900px){.c4,.c5,.c6,.c7,.c8{grid-column:1/-1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;align-self:flex-start;height:fit-content}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-bad{background:var(--bad-soft);color:var(--bad)}.p-q{background:var(--soft);color:var(--quiet)}.p-li{background:var(--li-soft);color:var(--li)}.p-hs{background:var(--hs-soft);color:var(--hs)}.p-vio{background:var(--vio-soft);color:var(--vio)}
+.muted{color:var(--quiet)}.small{font-size:13px}.xs{font-size:12px}.body{color:var(--body)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--quiet);text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.btn{border:1px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:8px;padding:8px 14px;font-weight:500}
+.btn.sec{background:none;color:var(--fg)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--panel)}
+.seg button{border:0;border-radius:7px;padding:7px 14px;background:none;color:var(--body)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:16px}
+.scan .li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.scan .li:last-child{border-bottom:0}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--li);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.chat .hd{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;flex:none}
+.chat .bd{padding:16px 18px}
+.counts{font-weight:600;margin:0 0 12px}
+.grp{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--quiet);margin:16px 0 6px}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--body)}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.chain{grid-template-columns:1fr 1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;position:relative}
+.step .n{width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.step h3{margin-bottom:4px}
+.step p{margin:0;font-size:13px;color:var(--body)}
+.step .from{margin-top:8px;font-size:12px}
+.loop{margin-top:14px;border:1px dashed var(--quiet);border-radius:var(--r);padding:12px 16px;font-size:14px;color:var(--body)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--quiet)}
+.week{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.week .d{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:600;color:var(--quiet)}
+.week .d.past{background:var(--soft);color:var(--fg)}
+.week .d.now{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.week .d.rev{box-shadow:inset 0 -3px 0 var(--vio)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:1000px){.board{grid-template-columns:1fr 1fr}}
+.col{background:var(--soft);border-radius:var(--r);padding:10px;min-height:220px}
+.col h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--quiet);margin:2px 4px 10px;display:flex;justify-content:space-between}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:13px;transition:transform .25s}
+.card.moved{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-soft)}
+.card .nm{font-weight:600;font-size:13.5px}
+.roles{display:flex;gap:4px;margin-top:6px}
+.rd{width:22px;height:18px;border-radius:5px;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--quiet)}
+.rd.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rd.det.on{background:var(--warn);border-color:var(--warn)}
+.rd.gap{border-style:dashed;opacity:.6}
+.feed{display:flex;flex-direction:column;gap:0}
+.feed .f{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.feed .f:last-child{border-bottom:0}
+.acc-list{display:flex;flex-direction:column;gap:4px}
+.acc-list button{text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px;color:var(--body)}
+.acc-list button[aria-pressed="true"]{background:var(--panel);border-color:var(--line);color:var(--fg);font-weight:600}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr 1fr}}
+.role{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+.role.gapc{border-style:dashed;background:none}
+.role .rt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--quiet);font-weight:600}
+.role .who{font-weight:600;margin-top:6px}
+.cov{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;min-width:80px}
+.cov i{display:block;height:100%;background:var(--ok)}
+.hbar{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13.5px;padding:5px 0}
+.hbar .t{height:14px;border-radius:4px;background:var(--soft);overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--li);border-radius:4px}
+.funnel .hbar .t i{background:var(--ok)}
+.matrix td{font-size:13.5px;vertical-align:top}
+.slack{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;background:var(--panel);font-size:14px}
+.av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;flex:none}
+.slack ul{margin:6px 0 0;padding-left:18px}
+select.dec{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:13px}
+.empty{padding:28px;text-align:center;color:var(--quiet)}
+footer{margin-top:40px;color:var(--quiet);font-size:13px}
+
+.tree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.9}
+.tree .n{display:flex;align-items:center;gap:6px;border-radius:6px;padding:0 6px;cursor:pointer;border:1px solid transparent}
+.tree .n:hover{background:var(--soft)}
+.tree .n.dir{cursor:default;color:var(--body)}
+.tree .n.sel{border-color:var(--fg)}
+.tree .n.read{background:var(--li-soft);color:var(--li)}
+.tree .n.write{background:var(--ok-soft);color:var(--ok)}
+.tree .n.out{background:var(--hs-soft);color:var(--hs)}
+.tree .tag{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:11px;font-weight:600;margin-left:auto}
+.tasks{display:flex;flex-wrap:wrap;gap:6px}
+.tasks button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--body)}
+.tasks button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--quiet);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+ol.steps{margin:0;padding-left:20px;font-size:14px;color:var(--body)}ol.steps li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.sticky{position:sticky;top:16px}
+</style></head><body><div class="wrap">
+<header class="top"><h1>Marketing AI Workspace</h1><span class="badge">A template: no company content inside</span></header>
+<p class="body" style="margin:-6px 0 20px;max-width:760px">A folder structure and a set of context files that give any AI assistant (Claude, ChatGPT, Gemini) the same team, company, product and brand context for every marketing task. Pick a task to see which files the assistant reads and where the output is saved.</p>
+<div class="grid"><div class="c7"><h2>Pick a task</h2><div class="tasks" id="tasks"></div>
+<div class="panel" style="margin-top:14px"><h2 style="font-size:16px">What the assistant does</h2><div id="run"></div></div>
+<div class="panel" style="margin-top:14px" id="file"></div>
+<div class="legend"><span><i style="background:var(--li-soft);border:1px solid var(--li)"></i>Read</span><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>Read, then a line appended</span><span><i style="background:var(--hs-soft);border:1px solid var(--hs)"></i>Output saved here</span></div></div>
+<div class="c5"><div class="panel sticky"><h2>The folder</h2><div class="tree" id="tree"></div><p class="xs muted" style="margin:10px 0 0">Click any file to see what it does.</p></div></div></div>
+<footer>Built as a portfolio piece. Based on a structure I designed and ran for a real marketing team; every file here is a blank template.</footer>
+</div><script>
+(function(){'use strict';
+var REPO='https://github.com/Rubywwww/marketing-ai-workspace/blob/main/';
+var TREE=[
+['AGENTS.md',0,'The open, shared name for agent instructions, loaded automatically by many AI tools. Points to the real instructions.','pointer'],
+['CLAUDE.md',0,'For Claude Code. Imports AGENTS.md, so the rules stay in one place.','pointer'],
+['GEMINI.md',0,'For Gemini CLI. Points to the same instructions.','pointer'],
+['00 Hub/',0],
+['AI/',1],
+['AGENTS.md',2,'The one entry point for every AI tool: what to read when, how to log as you go, folders, filing and naming.','always'],
+['ABOUT ME/',2],
+['about-the-team.md',3,'Who the team is, who owns what, how to respond, tools. Stable, so it is cheap to read every time.','always'],
+['anti-ai-writing-style.md',3,'Banned words and patterns, and how to sound like a person.','always'],
+['memory.md',3,'A 40-line index of live projects, recent decisions and open conflicts. Only the weekly scheduled task writes it.','index'],
+['brand-voice-and-editorial.md',3,'Spelling, voice, tone and channel notes. Procedures moved to skills, so it stays short. Read for: any writing: social posts, emails, newsletters, blogs, web copy, ad copy, award entries.','task'],
+['learning.md',3,'Team patterns learned from corrections. Sessions append; the monthly tidy-up promotes confirmed ones. Read for: any writing task (same tasks as brand voice).','append'],
+['audience-and-positioning.md',3,'ICPs, buying group, customer language, competitors, objections. Read for: campaign planning, targeting and segments, messaging, persona-based copy, competitor research, battlecards.','task'],
+['company.md',3,'Approved descriptions, mission, story, leadership, milestones. Figures stay in proof-points.md. Read for: award submissions, PR and press releases, about pages, speaker bios, company boilerplate, partner or investor materials.','task'],
+['product-and-technology.md',3,'Each product, how the technology works, limits, glossary. Read for: product explainers, website product pages, sales enablement (decks, one-pagers, demos), battlecards, technical blogs, FAQs.','task'],
+['proof-points.md',3,'Evidence that backs up award submissions, website pages, sales enablement assets, case studies and PR: benchmarks, customer results and quotes, awards, press, certifications, partners and own research. Each has a source and says if it can be used publicly.','task'],
+['campaign-context.md',3,'This quarter: priorities, goals, campaigns in flight. The only place priorities live. Read for: campaign planning, content calendars, quarterly priorities, deciding what to work on next, reporting against goals.','task'],
+['visual-identity.md',3,'Colours, type, logo rules, imagery. Read for: graphics, slides, social images, landing page design, design briefs.','task'],
+['wiki.md',3,'IDs, integrations and specs. Read for tools and setup. Sessions append. Read for: cRM workflows, integrations, tool setup, building reports, anything needing an ID or spec.','append'],
+['skills/',2],
+['drive-filing/',3,'Procedure: where each file goes and what it is called. Runs the weekly audit.','skill'],
+['linkedin-post/',3,'Procedure: post structure, hashtags and output format.','skill'],
+['blog-brief/',3,'Procedure: the five things every blog request returns.','skill'],
+['publish-check/',3,'Procedure: compliance questions and who signs off.','skill'],
+['memory-upkeep/',3,'Procedure run by scheduled tasks: weekly index rebuild, monthly tidy-up.','skill'],
+['Templates/',1],
+['campaign-brief.md',2,'Brief structure to reuse. Read-only.','task'],
+['status.md',2,'Status log template, copied into every new project folder.','task'],
+['01 Brand/',0],['02 Product and Sales/',0],['03 Content/',0],
+['04 Campaigns/',0],['2027/',1],['2027 Q1 Feb Webinar - Example Topic/',2],
+['status.md',3,'The campaign\'s own memory. Read first for any task on it; the assistant appends a dated line whenever something is decided.','append'],
+['README.md',3,'What a campaign folder holds. Every output for the campaign is saved here.','task'],
+['05 PR and Awards/',0],['06 Ops and Data/',0],['99 Archive/',0]];
+function path(i){var p=[],lv=TREE[i][1];p.unshift(TREE[i][0]);for(var j=i-1;j>=0&&lv>0;j--){if(TREE[j][1]<lv&&/\/$/.test(TREE[j][0])){p.unshift(TREE[j][0]);lv=TREE[j][1];}}return p.join('');}
+var P={};TREE.forEach(function(t,i){P[path(i)]=i;});
+var ALWAYS=['00 Hub/AI/AGENTS.md','00 Hub/AI/ABOUT ME/about-the-team.md','00 Hub/AI/ABOUT ME/anti-ai-writing-style.md','00 Hub/AI/ABOUT ME/memory.md'];
+var ST='04 Campaigns/2027/2027 Q1 Feb Webinar - Example Topic/status.md',SK='00 Hub/AI/skills/';
+var A='00 Hub/AI/ABOUT ME/';
+var TASKS=[
+ {k:'LinkedIn post for a webinar',r:[ST,A+'brand-voice-and-editorial.md',A+'learning.md'],s:[SK+'linkedin-post/'],w:ST,o:'04 Campaigns/2027/2027 Q1 Feb Webinar - Example Topic/',f:'ExampleTopic_LinkedInPost_v1.md',why:'A campaign task, so its status.md is read first. The linkedin-post skill holds the format.',log:'2027-02-03 | name | LinkedIn launch post approved, scheduled for 4 Feb.'},
+ {k:'Plan a new campaign',r:[A+'campaign-context.md',A+'audience-and-positioning.md',A+'proof-points.md','00 Hub/Templates/campaign-brief.md','00 Hub/Templates/status.md'],s:[SK+'drive-filing/'],w:null,o:'04 Campaigns/2027/',f:'2027 Q2 Apr Report - Name/',why:'The new campaign folder gets a brief and a status.md from the templates.',log:'2027-02-03 | name | Report campaign approved. Brief v1 in the new folder.'},
+ {k:'Awards entry',r:[A+'company.md',A+'proof-points.md',A+'brand-voice-and-editorial.md',A+'learning.md'],s:[SK+'publish-check/'],w:null,o:'05 PR and Awards/',f:'IndustryAwards2027_Entry_v1.md',why:'The company story and approved descriptions come from company.md, every number from proof points. publish-check runs before submitting.',log:null},
+ {k:'Competitor battlecard',r:[A+'audience-and-positioning.md',A+'product-and-technology.md',A+'proof-points.md'],s:[],w:null,o:'02 Product and Sales/',f:'Battlecard_CompetitorName_v1.md',why:'Positioning task for Sales, saved with the other sales assets.',log:null},
+ {k:'Fix a CRM workflow',r:[A+'wiki.md'],s:[],w:A+'wiki.md',o:'06 Ops and Data/',f:'CRM_LeadRouting_Workflow_v2.md',why:'Setup task: wiki.md holds the IDs and integrations. A new fact gets appended.',log:'2027-02-03 | name | Lead routing workflow ID changed to [id].'}];
+var S={t:0,sel:'00 Hub/AI/AGENTS.md'};
+function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function render(){var t=TASKS[S.t],reads={},skills={},outDir=t.o;ALWAYS.concat(t.r).forEach(function(p){reads[p]=1;});t.s.forEach(function(p){skills[p]=1;});
+ var tree=TREE.map(function(n,i){var p=path(i),dir=/\/$/.test(n[0])&&!n[2],cls=dir?'dir':'',tag='';
+  if(reads[p]){var wr=t.w===p;cls+=wr?' write':' read';tag=wr?'read + append':'read';}if(skills[p]){cls+=' read';tag='procedure';}
+  if(dir&&p===outDir){cls+=' out';tag='saved here';}
+  if(p===S.sel)cls+=' sel';
+  return '<div class="n '+cls+'" style="padding-left:'+(6+n[1]*18)+'px"'+(dir?'':' data-file="'+esc(p)+'"')+'><span>'+(dir?'▸ ':'')+esc(n[0])+'</span>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>';}).join('');
+ var f=TREE[P[S.sel]],kind={always:'Read every session',index:'Read every session, rebuilt weekly',task:'Read only when the task needs it',append:'Read by task, append only',skill:'Loads only when needed (as a skill where the tool supports skills)',pointer:'Auto-loaded by some tools'}[f[3]];
+ document.getElementById('tree').innerHTML=tree;
+ document.getElementById('tasks').innerHTML=TASKS.map(function(x,i){return '<button data-task="'+i+'" aria-pressed="'+(i===S.t)+'">'+x.k+'</button>';}).join('');
+ document.getElementById('run').innerHTML='<ol class="steps"><li>Open <code>00 Hub/AI/AGENTS.md</code>.</li><li>Read the always-on files: about the team, anti-AI style and the memory index.</li><li>Read for this task: '+t.r.map(function(p){return '<code>'+esc(p.split('/').pop())+'</code>';}).join(', ')+(t.s.length?'. Procedure: '+t.s.map(function(p){return '<code>'+esc(p.split('/').slice(-2)[0])+'</code>';}).join(', '):'')+'.</li><li>Do the work. '+esc(t.why)+'</li><li>Save as <code>'+esc(t.o+t.f)+'</code>.</li><li>'+(t.log?'As soon as it is decided, append one line to <code>'+esc(t.w?t.w.split('/').pop():'status.md')+'</code>: <code>'+esc(t.log)+'</code>':'Nothing decided that needs logging.')+'</li><li>Next Monday, the scheduled task folds new lines into the memory index.</li></ol>';
+ document.getElementById('file').innerHTML='<div class="row" style="justify-content:space-between"><h3>'+esc(f[0])+'</h3><span class="pill p-q">'+kind+'</span></div><p class="small body" style="margin:6px 0 8px">'+esc(f[2])+'</p><a class="small" href="'+(/\/$/.test(S.sel)?REPO.replace('/blob/','/tree/'):REPO)+encodeURI(S.sel)+'" target="_blank" rel="noopener">Open the template on GitHub</a>';}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-task],[data-file]');if(!b)return;if(b.dataset.task)S.t=+b.dataset.task;if(b.dataset.file)S.sel=b.dataset.file;render();});
+render();})();
+</script></body></html>
