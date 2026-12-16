@@ -2,8 +2,6 @@
 
 A folder structure and set of context files that give any AI assistant the same team, company, product, brand and audience context for every marketing task. Works with Claude, ChatGPT, Gemini or any assistant that reads files. Fill in the templates, connect the folder.
 
-**[See how it works](https://rubywwww.github.io/marketing-ai-workspace/)**: pick a task and see which files the assistant reads and where the output is saved.
-
 ![Demo walkthrough](demo.gif)
 
 ## The problem
